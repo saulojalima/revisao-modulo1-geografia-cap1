@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoQuest: O Jogo da Geografia</title>
+    <style>
+        :root {
+            --bg-dark: #0b0c10;
+            --panel-bg: #1f2833;
+            --neon-cyan: #66fcf1;
+            --neon-green: #45f3ff;
+            --neon-pink: #ff007f;
+            --text-main: #c5c6c7;
+            --text-white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Container Principal do Jogo (Proporção de Console Handheld) */
+        #game-container {
+            width: 100%;
+            max-width: 900px;
+            height: 600px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1200') no-repeat center center;
+            background-size: cover;
+            border: 4px solid var(--neon-cyan);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(102, 252, 241, 0.3);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Telas do Jogo */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            box-sizing: border-box;
+            background: rgba(11, 12, 16, 0.95);
+            border-radius: 16px;
+        }
+
+        .screen.active { display: flex; }
+
+        /* Tela Inicial */
+        #start-screen h1 {
+            font-size: 3.5rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px var(--neon-cyan);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* Botões Estilo Gamer */
+        .btn-cyber {
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(102, 252, 241, 0.2);
+            margin-top: 20px;
+        }
+
+        .btn-cyber:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 25px var(--neon-cyan);
+            transform: scale(1.05);
+        }
+
+        /* Controles de Áudio */
+        .audio-controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+
+        .audio-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--text-main);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Palco dos Personagens (Visual Novel Layer) */
+        #stage {
+            flex-gap: 20px;
+            width: 100%;
+            height: 65%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            position: absolute;
+            bottom: 150px;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .game-char {
+            height: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            display: none;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+            animation: slideUp 0.4s ease forwards;
+        }
+
+        .game-char.active { display: block; }
+
+        /* Caixa de Diálogo (Estilo Textbox de RPG) */
+        #dialogue-box-container {
+            width: 100%;
+            background: rgba(31, 40, 51, 0.95);
+            border: 3px solid var(--neon-cyan);
+            border-radius: 15px;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 5;
+            cursor: pointer;
+            min-height: 110px;
+        }
+
+        #speaker-name {
+            position: absolute;
+            top: -18px;
+            left: 20px;
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            font-weight: bold;
+            padding: 4px 20px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+
+        #dialogue-text {
+            font-size: 1.1rem;
+            line-height: 1.4;
+            color: var(--text-white);
+            margin: 5px 0;
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: 8px;
+            right: 15px;
+            font-size: 0.75rem;
+            color: var(--neon-cyan);
+            animation: blink 1s infinite;
+        }
+
+        /* Caixa de Perguntas / Alternativas */
+        #quiz-box {
+            display: none;
+            width: 100%;
+            background: rgba(11, 12, 16, 0.9);
+            border: 2px solid var(--neon-pink);
+            border-radius: 15px;
+            padding: 20px;
+            box-sizing: border-box;
+            margin-top: 15px;
+            z-index: 6;
+        }
+
+        #question-text {
+            color: var(--text-white);
+            font-size: 1.1rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 600px) {
+            .options-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .option-btn {
+            background: var(--panel-bg);
+            border: 1px solid #3d426b;
+            color: var(--text-white);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .option-btn:hover {
+            border-color: var(--neon-pink);
+            background: rgba(255, 0, 127, 0.1);
+            transform: translateX(3px);
+        }
+
+        /* Animações */
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 0; } 50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="musica_fundo.mp3" loop></audio>
+    <audio id="sound-click" src="clique.mp3"></audio>
+    <audio id="sound-correct" src="acerto.mp3"></audio>
+    <audio id="sound-wrong" src="erro.mp3"></audio>
+
+    <div id="game-container">
+        
+        <div class="audio-controls">
+            <button class="audio-btn" id="mute-toggle">🎵 Música: OFF</button>
+        </div>
+
+        <div id="start-screen" class="screen active">
+            <h1>GeoQuest</h1>
+            <p style="color: var(--neon-cyan); margin: 0; font-size: 1.2rem;">O Desafio dos Quatro Grandes Capítulos</p>
+            <button class="btn-cyber" onclick="startGame()">Iniciar Jogo</button>
+        </div>
+
+        <div id="end-screen" class="screen">
+            <h2 style="font-size: 2.5rem; color: var(--neon-cyan);">Missão Concluída!</h2>
+            <p id="final-score" style="font-size: 1.5rem;"></p>
+            <button class="btn-cyber" onclick="resetGame()">Jogar Novamente</button>
+        </div>
+
+        <div id="stage">
+            <img id="char-kode" src="Kode.png" class="game-char" alt="Kode">
+            <img id="char-batata" src="Batata.png" class="game-char" alt="Batata">
+            <img id="char-doci" src="Doci.png" class="game-char" alt="Doci">
+            <img id="char-yuyu" src="Yuyu.png" class="game-char" alt="Yuyu">
+        </div>
+
+        <div id="dialogue-box-container" onclick="advanceStory()">
+            <div id="speaker-name">Sistema</div>
+            <p id="dialogue-text">Carregando mapa do território nacional...</p>
+            <div class="click-hint" id="click-hint-text">▶ CLIQUE PARA AVANÇAR</div>
+        </div>
+
+        <div id="quiz-box">
+            <p id="question-text">Pergunta aqui?</p>
+            <div class="options-grid" id="options-container">
+                </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Dados do Roteiro e Perguntas extraídos diretamente do material didático fornecido
+        const scriptData = [
+            {
+                speaker: "Kode",
+                charId: "char-kode",
+                text: "E aí, novato! Vamos começar testando sua noção de espaço. Você sabia que o nosso Brasilzão é o 5º maior país de todo o planeta?",
+                isQuestion: false
+            },
+            {
+                speaker: "Kode",
+                charId: "char-kode",
+                text: "Isso nos dá dimensões continentais! Quero ver se você prestou atenção no tamanho do nosso território.",
+                isQuestion: false
+            },
+            {
+                speaker: "Kode",
+                charId: "char-kode",
+                text: "Qual é a extensão territorial oficial aproximada do Brasil?",
+                isQuestion: true,
+                question: "Qual é a extensão territorial oficial aproximada do Brasil?",
+                options: ["7.515.759 km²", "8.515.759 km²", "9.596.961 km²", "8.530.602 km²"],
+                answer: 1 // Índice da resposta certa
+            },
+            {
+                speaker: "Batata",
+                charId: "char-batata",
+                text: "Minha vez! Com o poder do meu cajado, nós voltamos no tempo até o período colonial. O início de tudo!",
+                isQuestion: false
+            },
+            {
+                speaker: "Batata",
+                charId: "char-batata",
+                text: "Lá em 1534, a Coroa Portuguesa precisava dividir o território para organizar a exploração econômica. Lembra como chamou esse modelo?",
+                isQuestion: true,
+                question: "Qual foi o primeiro sistema de divisão territorial implementado pela Coroa Portuguesa em 1534?",
+                options: ["Governo-Geral", "Tratado de Madri", "Capitanias Hereditárias", "Províncias Imperiais"],
+                answer: 2
+            },
+            {
+                speaker: "Doci",
+                charId: "char-doci",
+                text: "Opa, cheguei! Estudar o passado é ótimo, mas para planejar o presente nós precisamos agrupar os estados com características parecidas.",
+                isQuestion: false
+            },
+            {
+                speaker: "Doci",
+                charId: "char-doci",
+                text: "Existem vários modelos de regionalização. Um cientista muito famoso propôs em 1967 a divisão focada em Complexos Geoeconômicos.",
+                isQuestion: false
+            },
+            {
+                speaker: "Doci",
+                charId: "char-doci",
+                text: "Quem foi o geógrafo responsável por essa divisão que ignora as fronteiras estaduais rígidas?",
+                isQuestion: true,
+                question: "Quem propôs a divisão do Brasil nos três complexos geoeconômicos (Amazônia, Nordeste e Centro-Sul)?",
+                options: ["Milton Santos", "Pedro Pinchas Geiger", "Maria Laura Silveira", "Bandeirantes modernos"],
+                answer: 1
+            },
+            {
+                speaker: "Yuyu",
+                charId: "char-yuyu",
+                text: "Resta o último desafio comigo! Vamos viajar diretamente para as terras da Região Nordeste, cheia de contrastes e sub-regiões.",
+                isQuestion: false
+            },
+            {
+                speaker: "Yuyu",
+                charId: "char-yuyu",
+                text: "O interior nordestino sofre muito com estiagens severas e evaporação intensa. Quero ver se você sabe o clima marcante de lá!",
+                isQuestion: true,
+                question: "Qual é o clima predominantemente encontrado na sub-região do Sertão nordestino?",
+                options: ["Equatorial Úmido", "Subtropical Frio", "Semiárido", "Tropical de Altitude"],
+                answer: 2
+            }
+        ];
+
+        let currentStep = 0;
+        let score = 0;
+        let musicPlaying = false;
+
+        // Elementos de som
+        const bgMusic = document.getElementById('bg-music');
+        const sndClick = document.getElementById('sound-click');
+        const sndCorrect = document.getElementById('sound-correct');
+        const sndWrong = document.getElementById('sound-wrong');
+
+        // Toggle do som
+        document.getElementById('mute-toggle').addEventListener('click', () => {
+            musicPlaying = !musicPlaying;
+            if(musicPlaying) {
+                bgMusic.play().catch(()=> { alert("Clique na tela antes de ligar o som!"); musicPlaying = false; });
+                document.getElementById('mute-toggle').innerText = "🎵 Música: ON";
+            } else {
+                bgMusic.pause();
+                document.getElementById('mute-toggle').innerText = "🎵 Música: OFF";
+            }
+        });
+
+        function playSnd(audioElem) {
+            audioElem.currentTime = 0;
+            audioElem.play().catch(()=>{});
+        }
+
+        function startGame() {
+            document.getElementById('start-screen').classList.remove('active');
+            currentStep = 0;
+            score = 0;
+            updateStep();
+        }
+
+        function advanceStory() {
+            // Se estiver exibindo uma pergunta, o clique na caixa de diálogo fica travado
+            if (scriptData[currentStep].isQuestion && document.getElementById('quiz-box').style.display === 'block') {
+                return;
+            }
+            
+            playSnd(sndClick);
+            currentStep++;
+            
+            if (currentStep >= scriptData.length) {
+                endGame();
+            } else {
+                updateStep();
+            }
+        }
+
+        function updateStep() {
+            const currentData = scriptData[currentStep];
+            
+            // Gerenciar personagens no palco
+            document.querySelectorAll('.game-char').forEach(img => img.classList.remove('active'));
+            if(currentData.charId) {
+                document.getElementById(currentData.charId).classList.add('active');
+            }
+
+            // Atualizar textos da caixa de diálogo
+            document.getElementById('speaker-name').innerText = currentData.speaker;
+            document.getElementById('dialogue-text').innerText = currentData.text;
+
+            // Lógica de exibição do Quiz
+            if (currentData.isQuestion) {
+                document.getElementById('click-hint-text').style.display = 'none';
+                showQuiz(currentData);
+            } else {
+                document.getElementById('quiz-box').style.display = 'none';
+                document.getElementById('click-hint-text').style.display = 'block';
+            }
+        }
+
+        function showQuiz(data) {
+            const quizBox = document.getElementById('quiz-box');
+            const qText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+
+            qText.innerText = data.question;
+            optionsContainer.innerHTML = '';
+
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => evaluateAnswer(idx, data.answer);
+                optionsContainer.appendChild(btn);
+            });
+
+            quizBox.style.display = 'block';
+        }
+
+        function evaluateAnswer(selected, correct) {
+            if(selected === correct) {
+                playSnd(sndCorrect);
+                score++;
+                alert("✨ RESPOSTA CORRETA! ✨");
+            } else {
+                playSnd(sndWrong);
+                alert("❌ Ops, resposta incorreta! Mais atenção na próxima.");
+            }
+            
+            document.getElementById('quiz-box').style.display = 'none';
+            // Destrava a caixa para continuar após responder
+            scriptData[currentStep].isQuestion = false; 
+            advanceStory();
+        }
+
+        function endGame() {
+            document.getElementById('end-screen').classList.add('active');
+            document.getElementById('final-score').innerText = `Você acertou ${score} de 4 desafios!`;
+        }
+
+        function resetGame() {
+            document.getElementById('end-screen').classList.remove('active');
+            // Restaura as flags de perguntas para nova rodada
+            scriptData[2].isQuestion = true;
+            scriptData[4].isQuestion = true;
+            scriptData[7].isQuestion = true;
+            scriptData[9].isQuestion = true;
+            startGame();
+        }
+    </script>
+</body>
+</html>
