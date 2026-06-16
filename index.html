@@ -288,82 +288,187 @@
     </div>
 
     <script>
-        // Dados do Roteiro e Perguntas extraídos diretamente do material didático fornecido
+        // Dados do Roteiro e das 15 Perguntas integradas aos Personagens
         const scriptData = [
+            // --- BLOCO DO KODE (TÓPICO 1) ---
             {
                 speaker: "Kode",
                 charId: "char-kode",
-                text: "E aí, novato! Vamos começar testando sua noção de espaço. Você sabia que o nosso Brasilzão é o 5º maior país de todo o planeta?",
-                isQuestion: false
-            },
-            {
-                speaker: "Kode",
-                charId: "char-kode",
-                text: "Isso nos dá dimensões continentais! Quero ver se você prestou atenção no tamanho do nosso território.",
+                text: "E aí, pronto para começar? Eu vou testar seus conhecimentos sobre a Extensão e Localização do nosso território!",
                 isQuestion: false
             },
             {
                 speaker: "Kode",
                 charId: "char-kode",
-                text: "Qual é a extensão territorial oficial aproximada do Brasil?",
+                text: "O território brasileiro possui fronteira terrestre com quase todos os países da América do Sul. Quais são as duas únicas exceções?",
                 isQuestion: true,
-                question: "Qual é a extensão territorial oficial aproximada do Brasil?",
-                options: ["7.515.759 km²", "8.515.759 km²", "9.596.961 km²", "8.530.602 km²"],
-                answer: 1 // Índice da resposta certa
-            },
-            {
-                speaker: "Batata",
-                charId: "char-batata",
-                text: "Minha vez! Com o poder do meu cajado, nós voltamos no tempo até o período colonial. O início de tudo!",
-                isQuestion: false
-            },
-            {
-                speaker: "Batata",
-                charId: "char-batata",
-                text: "Lá em 1534, a Coroa Portuguesa precisava dividir o território para organizar a exploração econômica. Lembra como chamou esse modelo?",
-                isQuestion: true,
-                question: "Qual foi o primeiro sistema de divisão territorial implementado pela Coroa Portuguesa em 1534?",
-                options: ["Governo-Geral", "Tratado de Madri", "Capitanias Hereditárias", "Províncias Imperiais"],
-                answer: 2
-            },
-            {
-                speaker: "Doci",
-                charId: "char-doci",
-                text: "Opa, cheguei! Estudar o passado é ótimo, mas para planejar o presente nós precisamos agrupar os estados com características parecidas.",
-                isQuestion: false
-            },
-            {
-                speaker: "Doci",
-                charId: "char-doci",
-                text: "Existem vários modelos de regionalização. Um cientista muito famoso propôs em 1967 a divisão focada em Complexos Geoeconômicos.",
-                isQuestion: false
-            },
-            {
-                speaker: "Doci",
-                charId: "char-doci",
-                text: "Quem foi o geógrafo responsável por essa divisão que ignora as fronteiras estaduais rígidas?",
-                isQuestion: true,
-                question: "Quem propôs a divisão do Brasil nos três complexos geoeconômicos (Amazônia, Nordeste e Centro-Sul)?",
-                options: ["Milton Santos", "Pedro Pinchas Geiger", "Maria Laura Silveira", "Bandeirantes modernos"],
+                question: "O território brasileiro possui fronteira terrestre com quase todos os países da América do Sul. Quais são as duas únicas exceções?",
+                options: ["Colômbia e Venezuela", "Chile e Equador", "Argentina e Uruguai", "Peru e Bolívia", "Paraguai e Chile"],
                 answer: 1
             },
             {
+                speaker: "Kode",
+                charId: "char-kode",
+                text: "Em relação aos pontos extremos do Brasil, qual é o extremo norte e o extremo sul do país, respectivamente?",
+                isQuestion: true,
+                question: "Em relação aos pontos extremos do Brasil, qual é o extremo norte e o extremo sul do país, respectivamente?",
+                options: ["Ponta do Seixas e Arroio Chuí", "Nascente do Rio Moa e Ponta do Seixas", "Nascente do Rio Ailã e Arroio Chuí", "Monte Roraima e Arroio Chuí", "Nascente do Rio Ailã e Ponta do Seixas"],
+                answer: 2
+            },
+            {
+                speaker: "Kode",
+                charId: "char-kode",
+                text: "Devido à sua grande extensão longitudinal, o Brasil possui quatro fusos horários. Qual fuso é considerado o horário oficial do Brasil (horário de Brasília)?",
+                isQuestion: true,
+                question: "Devido à sua grande extensão longitudinal, o Brasil possui quatro fusos horários. Qual fuso é considerado o horário oficial do Brasil (horário de Brasília)?",
+                options: ["GMT -2", "GMT -3", "GMT -4", "GMT -5", "GMT -1"],
+                answer: 1
+            },
+            {
+                speaker: "Kode",
+                charId: "char-kode",
+                text: "O Brasil é frequentemente descrito como um 'país de dimensões continentais'. A área territorial do Brasil é semelhante à área de qual continente?",
+                isQuestion: true,
+                question: "O Brasil é frequentemente descrito como um 'país de dimensões continentais'. A área territorial do Brasil é semelhante à área de qual continente?",
+                options: ["Europa", "Antártida", "Oceania", "América Central", "Ásia"],
+                answer: 2
+            },
+            {
+                speaker: "Kode",
+                charId: "char-kode",
+                text: "Sobre a localização do território brasileiro nos hemisférios globais, assinale a alternativa correta:",
+                isQuestion: true,
+                question: "Sobre a localização do território brasileiro nos hemisférios globais, assinale a alternativa correta:",
+                options: [
+                    "Está localizado 100% no Hemisfério Oriental e 93% no Hemisfério Sul",
+                    "Está localizado 100% no Hemisfério Ocidental, sendo atravessado apenas pela Linha do Equador",
+                    "Possui 93% de suas terras no Hemisfério Sul e 7% no Hemisfério Norte, estando 100% no Hemisfério Ocidental",
+                    "Está inteiramente localizado nos Hemisférios Sul e Oriental",
+                    "Possui 50% de seu território no Hemisfério Norte e 50% no Hemisfério Sul"
+                ],
+                answer: 2
+            },
+
+            // --- BLOCO DA BATATA (TÓPICO 2) ---
+            {
+                speaker: "Batata",
+                charId: "char-batata",
+                text: "Segura o coração que agora meu cajado do tempo vai te levar para a história das nossas divisões territoriais!",
+                isQuestion: false
+            },
+            {
+                speaker: "Batata",
+                charId: "char-batata",
+                text: "Durante a formação territorial do Brasil, qual foi o objetivo principal da criação do Governo-Geral em 1549, com sede em Salvador?",
+                isQuestion: true,
+                question: "Durante a formação territorial do Brasil, qual foi o objetivo principal da criação do Governo-Geral em 1549, com sede em Salvador?",
+                options: ["Expandir o território além da linha de Tordesilhas", "Centralizar a administração colonial diante das dificuldades das capitanias hereditárias", "Assinar o Tratado de Petrópolis", "Iniciar o ciclo da borracha na Amazônia", "Dividir o Brasil em províncias autônomas"],
+                answer: 1
+            },
+            {
+                speaker: "Batata",
+                charId: "char-batata",
+                text: "Qual tratado diplomático, assinado no século XVIII, foi fundamental para as fronteiras brasileiras por estabelecer o princípio do 'uti possidetis'?",
+                isQuestion: true,
+                question: "Qual tratado diplomático, assinado no século XVIII, foi fundamental para as fronteiras brasileiras por estabelecer o princípio do 'uti possidetis' (o direito de posse sobre as terras efetivamente ocupadas)?",
+                options: ["Tratado de Tordesilhas", "Tratado de Petrópolis", "Tratado de Santo Ildefonso", "Tratado de Madri", "Tratado de Saragoça"],
+                answer: 3
+            },
+
+            // --- BLOCO DA DOCI (TÓPICO 3) ---
+            {
+                speaker: "Doci",
+                charId: "char-doci",
+                text: "Oi, oi! Minha vez de avaliar se você entendeu como organizamos o Brasil através dos modelos de regionalização!",
+                isQuestion: false
+            },
+            {
+                speaker: "Doci",
+                charId: "char-doci",
+                text: "Sobre a regionalização oficial do Brasil estabelecida pelo IBGE, assinale a principal característica desse modelo de divisão regional:",
+                isQuestion: true,
+                question: "Sobre a regionalização oficial do Brasil estabelecida pelo IBGE, assinale a principal característica desse modelo de divisão regional:",
+                options: ["Desrespeita os limites estaduais para formar regiões homogêneas", "Divide o Brasil em apenas três grandes complexos geoeconômicos", "Respeita rigorosamente os limites dos estados e agrupa o país em cinco macrorregiões", "Baseia-se exclusivamente no nível de desenvolvimento tecnológico", "Une o Sul e o Sudeste em uma única Região Concentrada"],
+                answer: 2
+            },
+            {
+                speaker: "Doci",
+                charId: "char-doci",
+                text: "A divisão regional do Brasil em Complexos Geoeconômicos, proposta por Pedro Pinchas Geiger em 1967, divide o país em quais regiões?",
+                isQuestion: true,
+                question: "A divisão regional do Brasil em Complexos Geoeconômicos, proposta por Pedro Pinchas Geiger em 1967, divide o país em quais regiões?",
+                options: ["Norte, Nordeste e Centro-Sul", "Amazônia, Nordeste e Centro-Sul", "Norte, Nordeste, Centro-Oeste, Sul e Sudeste", "Amazônia, Nordeste, Centro-Oeste e Região Concentrada", "Amazônia, Sertão e Sul"],
+                answer: 1
+            },
+            {
+                speaker: "Doci",
+                charId: "char-doci",
+                text: "Na proposta de regionalização conhecida como 'Os Quatro Brasis', de Milton Santos e Maria Laura Silveira, qual é o principal critério adotado para definir a chamada 'Região Concentrada'?",
+                isQuestion: true,
+                question: "Na proposta de regionalização conhecida como 'Os Quatro Brasis', de Milton Santos e Maria Laura Silveira, qual é o principal critério adotado para definir a chamada 'Região Concentrada'?",
+                options: ["A homogeneidade climática e de vegetação natural", "A divisão baseada no processo de colonização do século XVI", "A distribuição desigual do meio técnico-científico-informacional", "O desrespeito aos limites estaduais no Centro-Oeste", "O respeito aos limites históricos do Tratado de Tordesilhas"],
+                answer: 2
+            },
+
+            // --- BLOCO DO YUYU (TÓPICO 4) ---
+            {
                 speaker: "Yuyu",
                 charId: "char-yuyu",
-                text: "Resta o último desafio comigo! Vamos viajar diretamente para as terras da Região Nordeste, cheia de contrastes e sub-regiões.",
+                text: "Para fechar com chave de ouro, venha comigo desbravar a Região Nordeste e suas sub-regiões marcantes!",
                 isQuestion: false
             },
             {
                 speaker: "Yuyu",
                 charId: "char-yuyu",
-                text: "O interior nordestino sofre muito com estiagens severas e evaporação intensa. Quero ver se você sabe o clima marcante de lá!",
+                text: "Qual formação de relevo atua como um obstáculo natural, interferindo na pluviosidade da Região Nordeste e contribuindo para a existência do clima semiárido no Sertão?",
                 isQuestion: true,
-                question: "Qual é o clima predominantemente encontrado na sub-região do Sertão nordestino?",
-                options: ["Equatorial Úmido", "Subtropical Frio", "Semiárido", "Tropical de Altitude"],
+                question: "Qual formação de relevo atua como um obstáculo natural, interferindo na pluviosidade da Região Nordeste e contribuindo para a existência do clima semiárido no Sertão por deixar a encosta a 'sotavento' com chuvas escassas?",
+                options: ["Planalto Central", "Serra do Mar", "Chapada Diamantina", "Planalto da Borborema", "Chapada do Araripe"],
+                answer: 3
+            },
+            {
+                speaker: "Yuyu",
+                charId: "char-yuyu",
+                text: "Historicamente, qual sub-região do Nordeste é a mais populosa e urbanizada, tendo concentrado grande parte das principais cidades?",
+                isQuestion: true,
+                question: "Historicamente, qual sub-região do Nordeste é a mais populosa e urbanizada, tendo concentrado grande parte das principais cidades e sofrido forte impacto econômico pelo ciclo da cana-de-açúcar?",
+                options: ["Zona da Mata", "Agreste", "Sertão", "Meio-Norte", "Vale do São Francisco"],
+                answer: 0
+            },
+            {
+                speaker: "Yuyu",
+                charId: "char-yuyu",
+                text: "Qual é a principal característica econômica histórica e atual do Agreste nordestino, configurado como uma área de transição?",
+                isQuestion: true,
+                question: "Qual é a principal característica econômica histórica e atual do Agreste nordestino, configurado como uma área de transição entre o litoral úmido e o interior seco?",
+                options: ["Extrativismo vegetal focado na carnaúba e no babaçu", "Monocultura de exportação de soja em grandes latifúndios", "Policultura, produção de laticínios, café e forte presença da indústria têxtil", "Pecuária extensiva de corte voltada unicamente para exportação", "Grandes complexos industriais petroquímicos e siderúrgicos"],
                 answer: 2
+            },
+            {
+                speaker: "Yuyu",
+                charId: "char-yuyu",
+                text: "Qual sub-região nordestina é considerada uma área de transição entre o Sertão e a Amazônia, caracterizada pela presença marcante da Mata dos Cocais?",
+                isQuestion: true,
+                question: "Qual sub-região nordestina é considerada uma área de transição entre o Sertão e a Amazônia, caracterizada pela presença marcante da Mata dos Cocais (palmeiras de babaçu e carnaúba)?",
+                options: ["Zona da Mata", "Agreste", "Sertão", "Meio-Norte", "Recôncavo Baiano"],
+                answer: 4
+            },
+            {
+                speaker: "Yuyu",
+                charId: "char-yuyu",
+                text: "O que caracteriza o fenômeno demográfico da 'Migração de Retorno', que passou a ser observado no Nordeste principalmente nos primeiros anos do século XXI?",
+                isQuestion: true,
+                question: "O que caracteriza o fenômeno demográfico da 'Migração de Retorno', que passou a ser observado no Nordeste principalmente nos primeiros anos do século XXI?",
+                options: [
+                    "A migração em massa de nordestinos para a região Norte",
+                    "A volta para o Nordeste de pessoas que haviam migrado anos antes para o Sudeste, impulsionada pelo desenvolvimento econômico e investimentos na região nordestina",
+                    "A saída de populações do Sertão em direção ao litoral devido às secas severas",
+                    "A imigração de sulistas para explorar o agronegócio no interior do Piauí e Maranhão",
+                    "O retorno de trabalhadores escravizados recém-libertos após a abolição"
+                ],
+                answer: 1
             }
         ];
-
         let currentStep = 0;
         let score = 0;
         let musicPlaying = false;
@@ -474,18 +579,22 @@
 
         function endGame() {
             document.getElementById('end-screen').classList.add('active');
-            document.getElementById('final-score').innerText = `Você acertou ${score} de 4 desafios!`;
+            // O jogo possui 12 perguntas reais com quiz
+            document.getElementById('final-score').innerText = `Você acertou ${score} de 12 desafios!`;
         }
 
         function resetGame() {
             document.getElementById('end-screen').classList.remove('active');
-            // Restaura as flags de perguntas para nova rodada
-            scriptData[2].isQuestion = true;
-            scriptData[4].isQuestion = true;
-            scriptData[7].isQuestion = true;
-            scriptData[9].isQuestion = true;
+            
+            // Restaura as propriedades originais 'isQuestion' para permitir jogar novamente
+            scriptData.forEach((step, idx) => {
+                // Se o objeto possui a propriedade 'question', ele volta a ser uma pergunta ativa
+                if(step.question) {
+                    step.isQuestion = true;
+                }
+            });
+            
             startGame();
-        }
-    </script>
+        }    </script>
 </body>
 </html>
